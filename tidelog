@@ -1,0 +1,33 @@
+
+# Step 1: Import tidal data from a CSV file
+# Ensure your CSV file has columns: 'Date', 'Time', 'Height', 'TideType' (H for High, L for Low)
+data = pd.read_csv('tidal_data.csv')
+
+# Convert 'Date' and 'Time' to datetime
+data['Datetime'] = pd.to_datetime(data['Date'] + ' ' + data['Time'])
+
+# Step 2: Calculate key statistics
+high_tides = data[data['TideType'] == 'H']['Height']
+low_tides = data[data['TideType'] == 'L']['Height']
+
+mean_high_tide = high_tides.mean()
+mean_low_tide = low_tides.mean()
+average_tidal_range = mean_high_tide - mean_low_tide
+
+print(f"Mean High Tide: {mean_high_tide:.2f} ft")
+print(f"Mean Low Tide: {mean_low_tide:.2f} ft")
+print(f"Average Tidal Range: {average_tidal_range:.2f} ft")
+
+# Step 3: Create a visualization showing tidal patterns over a lunar month
+plt.figure(figsize=(12, 6))
+plt.plot(data['Datetime'], data['Height'], label='Tide Height')
+plt.scatter(data[data['TideType'] == 'H']['Datetime'], high_tides, color='red', label='High Tide')
+plt.scatter(data[data['TideType'] == 'L']['Datetime'], low_tides, color='blue', label='Low Tide')
+plt.xlabel('Date')
+plt.ylabel('Tide Height (ft)')
+plt.title('Tidal Patterns Over a Lunar Month')
+plt.legend()
+plt.grid(True)
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
